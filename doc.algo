@@ -1,0 +1,51 @@
+ALGORITHME Somme_Elements_Distincts
+VAR
+    T1, T2 : TABLEAU D’ENTIERS
+    n1, n2 : ENTIER
+    i, j : ENTIER
+    somme : ENTIER
+    present : BOOLEEN
+
+DEBUT
+    somme ← 0
+
+    Lire n1
+    POUR i ← 0 JUSQUA n1-1 FAIRE
+        Lire T1[i]
+    FINPOUR
+
+    Lire n2
+    POUR i ← 0 JUSQUA n2-1 FAIRE
+        Lire T2[i]
+    FINPOUR
+
+    // Comparaison T1 avec T2
+    POUR i ← 0 JUSQUA n1-1 FAIRE
+        present ← FAUX
+        POUR j ← 0 JUSQUA n2-1 FAIRE
+            SI T1[i] = T2[j] ALORS
+                present ← VRAI
+            FINSI
+        FINPOUR
+
+        SI present = FAUX ALORS
+            somme ← somme + T1[i]
+        FINSI
+    FINPOUR
+
+    // Comparaison T2 avec T1
+    POUR i ← 0 JUSQUA n2-1 FAIRE
+        present ← FAUX
+        POUR j ← 0 JUSQUA n1-1 FAIRE
+            SI T2[i] = T1[j] ALORS
+                present ← VRAI
+            FINSI
+        FINPOUR
+
+        SI present = FAUX ALORS
+            somme ← somme + T2[i]
+        FINSI
+    FINPOUR
+
+    Ecrire "Somme = ", somme
+FIN
